@@ -20,48 +20,139 @@
 <body>
 <div class="wrap">
   <h1>Kept — Privacy Policy</h1>
-  <p class="sub">Last updated 17 June 2026</p>
+  <p class="sub">Last updated 24 June 2026</p>
 
-  <p>Kept is a personal app for cataloguing your physical media collection. It is
-  built to need as little of your information as possible. <strong>There is no
-  account, no sign-in, no advertising, no analytics, and no tracking.</strong></p>
+  <p>Kept is a personal collection app for the things you keep — music, films, books,
+  games, and more. It is built to be quiet about you: there is no account to create,
+  no advertising, and no analytics or tracking. This policy explains, in plain
+  language, the few times information leaves your device, why, and how to remove it.</p>
 
-  <h2>What we collect</h2>
-  <p><strong>Nothing.</strong> Kept has no servers and no developer-run backend, so
-  there is nothing for us to collect, store, sell, or lose. Your collection and your
-  notes are saved <strong>only on your device</strong>.</p>
-
-  <h2>What leaves your device</h2>
-  <p>When you add an item by searching or scanning, the title text or barcode you
-  provide is sent to public media databases so Kept can fetch the item’s details and
-  its real cover art:</p>
+  <h2>The short version</h2>
   <ul>
-    <li>Apple iTunes Search API</li>
-    <li>Open Library</li>
-    <li>MusicBrainz &amp; the Cover Art Archive</li>
-    <li>Discogs</li>
-    <li>RAWG</li>
-    <li>UPCitemdb</li>
+    <li>Your collection lives <strong>on your device</strong> and syncs to
+        <strong>your own iCloud</strong> using your Apple ID. We never see it.</li>
+    <li>The <strong>optional AI features</strong> (scan a photo, or suggest details)
+        send what you give them to our scan service, which passes it to
+        <strong>OpenAI</strong>, only to identify or describe the item. We don't keep it.</li>
+    <li><strong>Searches</strong> for covers and details go to well-known
+        <strong>third-party catalogs</strong> (like the iTunes Store, Open Library, and
+        others) so the app can find the real artwork.</li>
+    <li><strong>No tracking, no ads, no analytics SDKs, no advertising identifier (IDFA).</strong></li>
+    <li><strong>We do not sell your data.</strong> Ever.</li>
   </ul>
-  <p>These lookups carry only the search term or barcode — never your identity, and
-  never the contents of your collection or notes. They are not logged or stored by
-  Kept. Cover images returned by these services are downloaded and cached on your
-  device. Each service has its own privacy policy governing the request.</p>
 
-  <h2>iCloud</h2>
-  <p>Kept does not currently sync your data. If optional iCloud sync is added in a
-  future version, your collection would sync through <strong>your own private
-  iCloud</strong> (operated by Apple), and still never through any server of ours.</p>
+  <h2>1. Your collection and iCloud (CloudKit)</h2>
+  <p>Everything you add to Kept — titles, creators, categories, notes, your own cover
+  photos and sketches, and your Moments — is stored on your device and, when you are
+  signed in to iCloud, synced to <strong>your private iCloud database (Apple's
+  CloudKit)</strong> under your own Apple ID. This is what lets your collection appear
+  on your other devices and come back if you reinstall the app.</p>
+  <ul>
+    <li>This data is held in <strong>your</strong> iCloud account, governed by
+        <a href="https://www.apple.com/legal/privacy/">Apple's iCloud and privacy terms</a>.
+        Apple operates it; <strong>we do not have a copy and cannot read it</strong>.</li>
+    <li>Syncing only happens when your device is signed in to iCloud. If you sign out
+        or iCloud is unavailable, Kept simply keeps everything on the device.</li>
+    <li>We do not run our own server or database for your collection.</li>
+  </ul>
 
-  <h2>Children</h2>
-  <p>Kept does not collect any personal data from anyone, including children.</p>
+  <h2>2. AI scan (&ldquo;Identify with AI&rdquo;) — sends a photo</h2>
+  <p>If you use the optional <strong>Identify with AI</strong> scan (a Pro feature),
+  the app takes the photo you capture, <strong>downscales it</strong>, and sends it to
+  a scan service we operate (a Cloudflare Worker). That service forwards the image to
+  <strong>OpenAI</strong>, whose vision model reads what the item is (for example, the
+  title and creator on a cover) and returns that text. The app uses the result to fill
+  in the new item and to look up its real cover.</p>
+  <ul>
+    <li>The photo is sent <strong>only to identify the item you photographed.</strong></li>
+    <li>Before you take the photo, the app tells you the photo will be sent.</li>
+    <li>We <strong>do not store</strong> your photo after the identification, and we do
+        not link it to you (there is no account).</li>
+    <li>OpenAI processes the image to return a result; see
+        <a href="https://openai.com/policies/privacy-policy">OpenAI's privacy policy</a>
+        for how they handle data sent through their API.</li>
+    <li>This step is <strong>entirely optional</strong>. Barcode scanning, title
+        search, and manual entry never send a photo.</li>
+  </ul>
 
-  <h2>Changes</h2>
-  <p>If this policy changes, the updated version will be posted on this page with a
-  new date.</p>
+  <h2>3. AI suggestions (&ldquo;Suggest details with AI&rdquo;) — sends typed text</h2>
+  <p>If you use the optional <strong>Suggest details with AI</strong> feature (also
+  Pro), the app sends the <strong>text you've typed</strong> for the item (such as the
+  title and category, and any fields you've already filled) to the same scan service,
+  which forwards it to <strong>OpenAI</strong> to suggest the remaining details. As
+  with the photo scan, the text is used only to produce the suggestion, is
+  <strong>not stored</strong> by us, and is not linked to any account. This step is
+  optional.</p>
 
-  <h2>Contact</h2>
-  <p>Questions about privacy? Email <a href="mailto:anas.youala@gmail.com">anas.youala@gmail.com</a>.</p>
+  <h2>4. Searches for covers and details (third-party catalogs)</h2>
+  <p>When you search by title, or scan a barcode, Kept looks the item up in public and
+  third-party catalogs so it can show the <strong>real</strong> cover art and accurate
+  details. The only thing sent is your <strong>search text or the barcode</strong> —
+  the query needed to find the match. These providers are:</p>
+  <ul>
+    <li><strong>Apple iTunes Store</strong> (music, film, and book artwork)</li>
+    <li><strong>MusicBrainz</strong> and the <strong>Cover Art Archive</strong></li>
+    <li><strong>Open Library</strong></li>
+    <li><strong>Discogs</strong></li>
+    <li><strong>RAWG</strong></li>
+    <li><strong>OMDb</strong></li>
+    <li><strong>UPCItemDB</strong></li>
+    <li><strong>IGDB</strong> (game box art), reached through our scan service</li>
+  </ul>
+  <p>Each provider receives only the search query needed to return matches and is
+  subject to its own privacy policy. We do not send them anything about you, and we do
+  not store your searches.</p>
+
+  <h2>5. Purchases (Apple StoreKit)</h2>
+  <p>Kept offers an optional <strong>Pro</strong> upgrade and a tip jar (in-app
+  purchases). Purchases are handled entirely by <strong>Apple via StoreKit</strong>.
+  We never see or receive your payment details; Apple tells the app only whether you
+  are entitled to Pro. See
+  <a href="https://www.apple.com/legal/privacy/">Apple's privacy policy</a> for how
+  purchases are handled.</p>
+
+  <h2>6. What Kept does NOT do</h2>
+  <ul>
+    <li><strong>No tracking.</strong> We do not track you across apps or websites.</li>
+    <li><strong>No advertising.</strong> There are no ads and no ad networks.</li>
+    <li><strong>No analytics SDKs.</strong> We do not embed analytics or
+        crash-tracking SDKs that profile you.</li>
+    <li><strong>No advertising identifier (IDFA).</strong> Kept does not request or use it.</li>
+    <li><strong>No selling of data.</strong> We do not sell, rent, or trade your information.</li>
+    <li><strong>No accounts or profiles on our servers.</strong> There is nothing for
+        us to log in to, because there is nothing of yours on our side.</li>
+  </ul>
+
+  <h2>7. How to delete your data</h2>
+  <ul>
+    <li><strong>Delete everything in one tap.</strong> In <strong>Profile → Settings →
+        Delete all my data</strong>, confirm, and your entire collection — items,
+        covers, Moments, and notes — is erased from the device and your iCloud.</li>
+    <li><strong>Delete items individually.</strong> Remove any item from its detail
+        screen, or open the <strong>Library</strong>, enter selection mode, choose
+        <strong>Select All</strong>, and <strong>Delete</strong>. Deletions sync to
+        iCloud, removing them from your other devices too.</li>
+    <li><strong>Delete the app.</strong> Removing Kept deletes the collection stored on
+        that device.</li>
+    <li><strong>Remove the iCloud copy.</strong> Because your collection lives in
+        <strong>your</strong> iCloud account, you can also manage or delete it through
+        iOS <strong>Settings → [your name] → iCloud</strong>, or by deleting items in
+        the app (which removes them from iCloud).</li>
+  </ul>
+  <p>Once data is deleted from your device and your iCloud, we have no copy to delete —
+  we never held one.</p>
+
+  <h2>8. Children</h2>
+  <p>Kept is a general-audience app and is not directed at children. It does not
+  knowingly collect information from children.</p>
+
+  <h2>9. Changes to this policy</h2>
+  <p>If we change how Kept handles information, we will update this page and the
+  &ldquo;Last updated&rdquo; date above.</p>
+
+  <h2>10. Contact</h2>
+  <p>Questions about this policy or your privacy in Kept?
+  Email <a href="mailto:anas.youala@gmail.com">anas.youala@gmail.com</a>.</p>
 
   <p class="note">Kept — the things you keep, on one quiet shelf.</p>
 </div>
